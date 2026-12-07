@@ -3,7 +3,6 @@ package interface_adapter.meal_plan;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-import entity.MealType;
 import java.time.DayOfWeek;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,8 +29,8 @@ class AddMealToPlanPresenterTest {
         new AddMealToPlanOutputData(
             "Pancakes",
             List.of(
-                new PlannedMeal(DayOfWeek.MONDAY, MealType.BREAKFAST, "Pancakes"),
-                new PlannedMeal(DayOfWeek.FRIDAY, MealType.DINNER, "Teriyaki Chicken Casserole"))));
+                new PlannedMeal(DayOfWeek.MONDAY, "BREAKFAST", "Pancakes"),
+                new PlannedMeal(DayOfWeek.FRIDAY, "DINNER", "Teriyaki Chicken Casserole"))));
 
     MealPlanState state = viewModel.getState();
     assertEquals("Pancakes", state.getRecipeName("MONDAY", "BREAKFAST"));
@@ -47,12 +46,11 @@ class AddMealToPlanPresenterTest {
   void successDropsMealsNoLongerInThePlan() {
     presenter.prepareSuccessView(
         new AddMealToPlanOutputData(
-            "Pancakes",
-            List.of(new PlannedMeal(DayOfWeek.MONDAY, MealType.BREAKFAST, "Pancakes"))));
+            "Pancakes", List.of(new PlannedMeal(DayOfWeek.MONDAY, "BREAKFAST", "Pancakes"))));
 
     presenter.prepareSuccessView(
         new AddMealToPlanOutputData(
-            "Penne", List.of(new PlannedMeal(DayOfWeek.TUESDAY, MealType.LUNCH, "Penne"))));
+            "Penne", List.of(new PlannedMeal(DayOfWeek.TUESDAY, "LUNCH", "Penne"))));
 
     assertEquals("", viewModel.getState().getRecipeName("MONDAY", "BREAKFAST"));
     assertEquals("Penne", viewModel.getState().getRecipeName("TUESDAY", "LUNCH"));

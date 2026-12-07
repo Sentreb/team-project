@@ -59,28 +59,25 @@ class AddMealToPlanInteractorTest {
 
   @Test
   void addToEmptySlotSucceeds() {
-    interactor.execute(
-        new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
 
     assertNotNull(presenter.successData);
     assertEquals("Teriyaki Chicken Casserole", presenter.successData.getAddedRecipeName());
     List<PlannedMeal> meals = presenter.successData.getPlannedMeals();
     assertEquals(1, meals.size());
     assertEquals(DayOfWeek.MONDAY, meals.get(0).getDay());
-    assertEquals(MealType.DINNER, meals.get(0).getMealType());
+    assertEquals("DINNER", meals.get(0).getMealSlot());
     assertSame(
         teriyaki, dataAccess.getMealPlan().getEntry(DayOfWeek.MONDAY, MealType.DINNER).getRecipe());
   }
 
   @Test
   void filledSlotAsksBeforeReplacing() {
-    interactor.execute(
-        new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
     presenter = new RecordingPresenter();
     interactor = new AddMealToPlanInteractor(recipeLookup, dataAccess, presenter);
 
-    interactor.execute(
-        new AddMealToPlanInputData("52854", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("52854", DayOfWeek.MONDAY, "DINNER", false));
 
     assertEquals("Teriyaki Chicken Casserole", presenter.replaceRecipeName);
     assertNull(presenter.successData);
@@ -90,11 +87,9 @@ class AddMealToPlanInteractorTest {
 
   @Test
   void filledSlotIsReplacedWhenConfirmed() {
-    interactor.execute(
-        new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
 
-    interactor.execute(
-        new AddMealToPlanInputData("52854", DayOfWeek.MONDAY, MealType.DINNER, true));
+    interactor.execute(new AddMealToPlanInputData("52854", DayOfWeek.MONDAY, "DINNER", true));
 
     MealPlan plan = dataAccess.getMealPlan();
     assertSame(pancakes, plan.getEntry(DayOfWeek.MONDAY, MealType.DINNER).getRecipe());
@@ -103,8 +98,7 @@ class AddMealToPlanInteractorTest {
 
   @Test
   void unsavedRecipeFails() {
-    interactor.execute(
-        new AddMealToPlanInputData("99999", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("99999", DayOfWeek.MONDAY, "DINNER", false));
 
     assertNotNull(presenter.errorMessage);
     assertTrue(dataAccess.getMealPlan().getEntries().isEmpty());
@@ -127,8 +121,7 @@ class AddMealToPlanInteractorTest {
         };
     interactor = new AddMealToPlanInteractor(recipeLookup, failingDataAccess, presenter);
 
-    interactor.execute(
-        new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, MealType.DINNER, false));
+    interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
 
     assertEquals("The meal was not added. Please try again.", presenter.errorMessage);
     assertNull(presenter.successData);

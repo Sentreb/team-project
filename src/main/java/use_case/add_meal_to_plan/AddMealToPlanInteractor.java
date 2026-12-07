@@ -2,6 +2,7 @@ package use_case.add_meal_to_plan;
 
 import entity.MealPlan;
 import entity.MealPlanEntry;
+import entity.MealType;
 import entity.Recipe;
 import use_case.common.PlannedMeal;
 
@@ -36,13 +37,16 @@ public class AddMealToPlanInteractor implements AddMealToPlanInputBoundary {
     }
 
     MealPlanEntry current =
-        planDataAccess.getMealPlan().getEntry(inputData.getDay(), inputData.getMealType());
+        planDataAccess
+            .getMealPlan()
+            .getEntry(inputData.getDay(), MealType.valueOf(inputData.getMealSlot()));
     if (current != null && !inputData.isReplaceExisting()) {
       presenter.prepareConfirmReplaceView(current.getRecipe().getName());
       return;
     }
 
-    MealPlanEntry entry = new MealPlanEntry(inputData.getDay(), inputData.getMealType(), recipe);
+    MealPlanEntry entry =
+        new MealPlanEntry(inputData.getDay(), MealType.valueOf(inputData.getMealSlot()), recipe);
     try {
       planDataAccess.saveEntry(entry);
     } catch (MealPlanStorageException exception) {

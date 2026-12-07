@@ -1,6 +1,5 @@
 package interface_adapter.meal_plan;
 
-import entity.MealType;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,6 +12,8 @@ import java.util.List;
 public class MealPlanViewModel {
   /** The name the view manager uses for the meal plan screen. */
   public static final String VIEW_NAME = "meal plan";
+
+  private static final List<String> MEAL_SLOTS = List.of("BREAKFAST", "LUNCH", "DINNER");
 
   private final List<MealPlanViewModelListener> listeners = new ArrayList<>();
   private MealPlanState state = new MealPlanState();
@@ -54,11 +55,7 @@ public class MealPlanViewModel {
    * @return a read-only list of meal slot names
    */
   public List<String> getMealSlots() {
-    List<String> slots = new ArrayList<>();
-    for (MealType mealType : MealType.values()) {
-      slots.add(mealType.name());
-    }
-    return Collections.unmodifiableList(slots);
+    return MEAL_SLOTS;
   }
 
   /**

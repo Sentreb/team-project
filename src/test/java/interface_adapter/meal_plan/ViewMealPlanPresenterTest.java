@@ -2,7 +2,6 @@ package interface_adapter.meal_plan;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import entity.MealType;
 import java.time.DayOfWeek;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -22,7 +21,7 @@ class ViewMealPlanPresenterTest {
 
     presenter.prepareSuccessView(
         new ViewMealPlanOutputData(
-            List.of(new PlannedMeal(DayOfWeek.MONDAY, MealType.DINNER, "Pancakes"))));
+            List.of(new PlannedMeal(DayOfWeek.MONDAY, "DINNER", "Pancakes"))));
 
     assertEquals("Pancakes", viewModel.getState().getRecipeName("MONDAY", "DINNER"));
     assertEquals("", viewModel.getState().getRecipeName("FRIDAY", "LUNCH"));

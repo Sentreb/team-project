@@ -2,7 +2,6 @@ package use_case.common;
 
 import entity.MealPlan;
 import entity.MealPlanEntry;
-import entity.MealType;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,19 +13,19 @@ import java.util.List;
  */
 public class PlannedMeal {
   private final DayOfWeek day;
-  private final MealType mealType;
+  private final String mealSlot;
   private final String recipeName;
 
   /**
    * Creates a planned meal.
    *
    * @param day the day of the week
-   * @param mealType the meal slot
+   * @param mealSlot the meal slot name, such as "DINNER"
    * @param recipeName the name of the recipe in that slot
    */
-  public PlannedMeal(DayOfWeek day, MealType mealType, String recipeName) {
+  public PlannedMeal(DayOfWeek day, String mealSlot, String recipeName) {
     this.day = day;
-    this.mealType = mealType;
+    this.mealSlot = mealSlot;
     this.recipeName = recipeName;
   }
 
@@ -34,8 +33,8 @@ public class PlannedMeal {
     return day;
   }
 
-  public MealType getMealType() {
-    return mealType;
+  public String getMealSlot() {
+    return mealSlot;
   }
 
   public String getRecipeName() {
@@ -52,7 +51,7 @@ public class PlannedMeal {
     List<PlannedMeal> plannedMeals = new ArrayList<>();
     for (MealPlanEntry entry : plan.getEntries()) {
       plannedMeals.add(
-          new PlannedMeal(entry.getDay(), entry.getMealType(), entry.getRecipe().getName()));
+          new PlannedMeal(entry.getDay(), entry.getMealType().name(), entry.getRecipe().getName()));
     }
     return plannedMeals;
   }
