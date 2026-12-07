@@ -3,6 +3,7 @@ package use_case.generate_grocery_list;
 import entity.GroceryItem;
 import entity.MealPlan;
 import java.util.List;
+import use_case.common.MealPlanStorageException;
 
 /**
  * The storage the Generate Grocery List use case needs: it reads the weekly plan and saves the
@@ -14,6 +15,7 @@ public interface GenerateGroceryListDataAccessInterface {
    * Returns the user's weekly plan.
    *
    * @return the plan; an empty plan if the user has not planned any meals, never null
+   * @throws MealPlanStorageException if the plan cannot be read
    */
   MealPlan getMealPlan();
 

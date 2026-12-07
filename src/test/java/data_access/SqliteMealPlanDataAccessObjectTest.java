@@ -15,7 +15,7 @@ import java.time.DayOfWeek;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import use_case.add_meal_to_plan.MealPlanStorageException;
+import use_case.common.MealPlanStorageException;
 
 /**
  * Tests for {@link SqliteMealPlanDataAccessObject}. Each test uses a fresh database file in its own
@@ -125,5 +125,24 @@ class SqliteMealPlanDataAccessObjectTest {
     assertThrows(
         MealPlanStorageException.class,
         () -> plans.saveEntry(new MealPlanEntry(DayOfWeek.MONDAY, MealType.DINNER, pancakes)));
+  }
+
+  @Test
+  void unusableDatabaseThrowsMealPlanStorageException() {
+    String badUrl = "jdbc:sqlite:" + tempDir.resolve("missing").resolve("plan.db");
+
+    assertThrows(
+            MealPlanStorageException.class,
+            () -> new SqliteMealPlanDataAccessObject(badUrl, new InMemoryRecipeDataAccessObject()));
+  }
+
+  @Test
+  void readFailureIsReported() throws Exception {
+    SqliteMealPlanDataAccessObject plans = plans();
+    Path databaseFile = tempDir.resolve("test.db");
+    Files.delete(databaseFile);
+    Files.createDirectory(databaseFile);
+
+    assertThrows(MealPlanStorageException.class, plans::getMealPlan);
   }
 }

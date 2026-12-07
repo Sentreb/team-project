@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import use_case.common.MealPlanStorageException;
 
 /**
  * Tests for {@link GenerateGroceryListInteractor}, using in-memory storage and a presenter that
@@ -191,5 +192,21 @@ public class GenerateGroceryListInteractorTest {
     // Assert: the new list starts unchecked
     assertEquals(1, dao.getGroceryList().size());
     assertFalse(dao.getGroceryList().get(0).isChecked());
+  }
+
+  @Test
+  void planReadFailureCallsFailView() {
+    InMemoryGroceryListDataAccessObject dao =
+            new InMemoryGroceryListDataAccessObject(
+                    () -> {
+                      throw new MealPlanStorageException("Database unavailable.");
+                    });
+    RecordingPresenter presenter = new RecordingPresenter();
+    GenerateGroceryListInteractor interactor = new GenerateGroceryListInteractor(dao, presenter);
+
+    interactor.execute();
+
+    assertEquals("Could not read your meal plan. Please try again.", presenter.error);
+    assertNull(presenter.outputData);
   }
 }

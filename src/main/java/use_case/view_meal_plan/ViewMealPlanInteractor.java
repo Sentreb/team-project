@@ -1,5 +1,7 @@
 package use_case.view_meal_plan;
 
+import entity.MealPlan;
+import use_case.common.MealPlanStorageException;
 import use_case.common.PlannedMeal;
 
 /**
@@ -24,7 +26,13 @@ public class ViewMealPlanInteractor implements ViewMealPlanInputBoundary {
 
   @Override
   public void execute() {
-    presenter.prepareSuccessView(
-        new ViewMealPlanOutputData(PlannedMeal.listFrom(planDataAccess.getMealPlan())));
+    MealPlan plan;
+    try {
+      plan = planDataAccess.getMealPlan();
+    } catch (MealPlanStorageException exception) {
+      presenter.prepareFailView("Could not load your meal plan. Please try again.");
+      return;
+    }
+    presenter.prepareSuccessView(new ViewMealPlanOutputData(PlannedMeal.listFrom(plan)));
   }
 }

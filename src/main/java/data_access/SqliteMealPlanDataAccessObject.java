@@ -13,7 +13,7 @@ import java.sql.Statement;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import use_case.add_meal_to_plan.AddMealToPlanDataAccessInterface;
-import use_case.add_meal_to_plan.MealPlanStorageException;
+import use_case.common.MealPlanStorageException;
 import use_case.add_meal_to_plan.SavedRecipeLookup;
 import use_case.view_meal_plan.ViewMealPlanDataAccessInterface;
 
@@ -61,7 +61,7 @@ public class SqliteMealPlanDataAccessObject
    *
    * @param url a JDBC URL such as {@code "jdbc:sqlite:solid_meals.db"}
    * @param recipeLookup where planned recipes are looked up by apiId when loading
-   * @throws IllegalStateException if the database cannot be opened
+   * @throws MealPlanStorageException if the database cannot be opened
    */
   public SqliteMealPlanDataAccessObject(String url, SavedRecipeLookup recipeLookup) {
     this.url = url;
@@ -70,7 +70,7 @@ public class SqliteMealPlanDataAccessObject
         Statement statement = connection.createStatement()) {
       statement.execute(CREATE_TABLE);
     } catch (SQLException e) {
-      throw new IllegalStateException("Could not open meal plan database at " + url, e);
+      throw new MealPlanStorageException("Could not open meal plan database at " + url, e);
     }
   }
 
@@ -79,7 +79,7 @@ public class SqliteMealPlanDataAccessObject
    * whose recipe is no longer saved are skipped.
    *
    * @return the plan; empty if nothing is planned, never null
-   * @throws IllegalStateException if the database cannot be read
+   * @throws MealPlanStorageException if the database cannot be read
    */
   @Override
   public MealPlan getMealPlan() {
@@ -98,7 +98,7 @@ public class SqliteMealPlanDataAccessObject
         }
       }
     } catch (SQLException e) {
-      throw new IllegalStateException("Could not load the meal plan", e);
+      throw new MealPlanStorageException("Could not load the meal plan.", e);
     }
     return plan;
   }

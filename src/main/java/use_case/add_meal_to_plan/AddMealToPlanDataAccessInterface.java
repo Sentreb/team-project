@@ -2,6 +2,7 @@ package use_case.add_meal_to_plan;
 
 import entity.MealPlan;
 import entity.MealPlanEntry;
+import use_case.common.MealPlanStorageException;
 
 /** The weekly plan storage the Add Meal to Plan use case needs to read and write. */
 public interface AddMealToPlanDataAccessInterface {
@@ -11,6 +12,7 @@ public interface AddMealToPlanDataAccessInterface {
    * the plan is empty.
    *
    * @return the weekly plan
+   * @throws MealPlanStorageException if the plan cannot be read
    */
   MealPlan getMealPlan();
 

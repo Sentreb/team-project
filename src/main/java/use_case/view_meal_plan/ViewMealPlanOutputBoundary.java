@@ -9,4 +9,12 @@ public interface ViewMealPlanOutputBoundary {
    * @param outputData every planned meal
    */
   void prepareSuccessView(ViewMealPlanOutputData outputData);
+
+  /**
+   * Shows why the plan could not be loaded.
+   *
+   * @param errorMessage a message for the user
+   */
+  void prepareFailView(String errorMessage);
 }
+
