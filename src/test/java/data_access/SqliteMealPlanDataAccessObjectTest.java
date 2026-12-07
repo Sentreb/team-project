@@ -132,8 +132,8 @@ class SqliteMealPlanDataAccessObjectTest {
     String badUrl = "jdbc:sqlite:" + tempDir.resolve("missing").resolve("plan.db");
 
     assertThrows(
-            MealPlanStorageException.class,
-            () -> new SqliteMealPlanDataAccessObject(badUrl, new InMemoryRecipeDataAccessObject()));
+        MealPlanStorageException.class,
+        () -> new SqliteMealPlanDataAccessObject(badUrl, new InMemoryRecipeDataAccessObject()));
   }
 
   @Test

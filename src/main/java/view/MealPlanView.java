@@ -102,7 +102,7 @@ public class MealPlanView extends JPanel implements MealPlanViewModelListener {
     String recipeToReplace = state.takeRecipeToReplace();
     if (errorMessage != null) {
       JOptionPane.showMessageDialog(
-              this, errorMessage, "Meal plan", JOptionPane.ERROR_MESSAGE);
+          this, errorMessage, "Meal plan", JOptionPane.ERROR_MESSAGE);
     } else if (recipeToReplace != null) {
       int answer =
           JOptionPane.showConfirmDialog(

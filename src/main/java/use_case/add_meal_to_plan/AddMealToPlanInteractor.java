@@ -54,6 +54,6 @@ public class AddMealToPlanInteractor implements AddMealToPlanInputBoundary {
     }
 
     presenter.prepareSuccessView(
-            new AddMealToPlanOutputData(recipe.getName(), PlannedMeal.listFrom(updatedPlan)));
+        new AddMealToPlanOutputData(recipe.getName(), PlannedMeal.listFrom(updatedPlan)));
   }
 }

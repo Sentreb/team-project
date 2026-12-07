@@ -38,8 +38,8 @@ class ViewMealPlanPresenterTest {
     presenter.prepareFailView("Could not load your meal plan. Please try again.");
 
     assertEquals(
-            "Could not load your meal plan. Please try again.",
-            viewModel.getState().getErrorMessage());
+        "Could not load your meal plan. Please try again.",
+        viewModel.getState().getErrorMessage());
     assertEquals("Old meal", viewModel.getState().getRecipeName("FRIDAY", "LUNCH"));
     assertEquals(1, notifications);
   }

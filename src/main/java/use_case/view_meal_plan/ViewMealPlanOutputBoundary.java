@@ -17,4 +17,3 @@ public interface ViewMealPlanOutputBoundary {
    */
   void prepareFailView(String errorMessage);
 }
-
