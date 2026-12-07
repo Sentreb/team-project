@@ -40,6 +40,7 @@ public class AddMealToPlanPresenter implements AddMealToPlanOutputBoundary {
   @Override
   public void prepareFailView(String errorMessage) {
     MealPlanState state = viewModel.getState();
+    state.setStatusMessage("");
     state.setErrorMessage(errorMessage);
     state.setRecipeToReplace(null);
     viewModel.notifyStateChanged();

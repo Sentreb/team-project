@@ -76,4 +76,17 @@ class AddMealToPlanPresenterTest {
     assertNull(viewModel.getState().getRecipeToReplace());
     assertEquals(2, notifications);
   }
+
+  @Test
+  void failAfterSuccessClearsStatusMessage() {
+    presenter.prepareSuccessView(
+            new AddMealToPlanOutputData(
+                    "Pancakes", List.of(new PlannedMeal(DayOfWeek.MONDAY, "BREAKFAST", "Pancakes"))));
+
+    presenter.prepareFailView("The meal was not added. Please try again.");
+
+    MealPlanState state = viewModel.getState();
+    assertEquals("", state.getStatusMessage());
+    assertEquals("The meal was not added. Please try again.", state.getErrorMessage());
+  }
 }
