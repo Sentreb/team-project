@@ -21,4 +21,11 @@ public class ViewMealPlanPresenter implements ViewMealPlanOutputBoundary {
     PlannedMealRows.write(viewModel.getState(), outputData.getPlannedMeals());
     viewModel.notifyStateChanged();
   }
+
+  /** Shows the error and leaves the grid as it was. */
+  @Override
+  public void prepareFailView(String errorMessage) {
+    viewModel.getState().setErrorMessage(errorMessage);
+    viewModel.notifyStateChanged();
+  }
 }

@@ -27,4 +27,20 @@ class ViewMealPlanPresenterTest {
     assertEquals("", viewModel.getState().getRecipeName("FRIDAY", "LUNCH"));
     assertEquals(1, notifications);
   }
+
+  @Test
+  void failShowsErrorAndKeepsTheGrid() {
+    MealPlanViewModel viewModel = new MealPlanViewModel();
+    viewModel.getState().setRecipeName("FRIDAY", "LUNCH", "Old meal");
+    viewModel.addListener(() -> notifications++);
+    ViewMealPlanPresenter presenter = new ViewMealPlanPresenter(viewModel);
+
+    presenter.prepareFailView("Could not load your meal plan. Please try again.");
+
+    assertEquals(
+        "Could not load your meal plan. Please try again.",
+        viewModel.getState().getErrorMessage());
+    assertEquals("Old meal", viewModel.getState().getRecipeName("FRIDAY", "LUNCH"));
+    assertEquals(1, notifications);
+  }
 }

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import use_case.common.MealPlanStorageException;
 import use_case.common.PlannedMeal;
 
 class AddMealToPlanInteractorTest {
@@ -120,6 +121,30 @@ class AddMealToPlanInteractorTest {
           }
         };
     interactor = new AddMealToPlanInteractor(recipeLookup, failingDataAccess, presenter);
+
+    interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
+
+    assertEquals("The meal was not added. Please try again.", presenter.errorMessage);
+    assertNull(presenter.successData);
+    assertTrue(dataAccess.getMealPlan().getEntries().isEmpty());
+  }
+
+  @Test
+  void planReadFailureFails() {
+    AddMealToPlanDataAccessInterface unreadableDataAccess =
+            new AddMealToPlanDataAccessInterface() {
+
+              @Override
+              public MealPlan getMealPlan() {
+                throw new MealPlanStorageException("Database unavailable.");
+              }
+
+              @Override
+              public void saveEntry(MealPlanEntry entry) {
+                dataAccess.saveEntry(entry);
+              }
+            };
+    interactor = new AddMealToPlanInteractor(recipeLookup, unreadableDataAccess, presenter);
 
     interactor.execute(new AddMealToPlanInputData("52772", DayOfWeek.MONDAY, "DINNER", false));
 

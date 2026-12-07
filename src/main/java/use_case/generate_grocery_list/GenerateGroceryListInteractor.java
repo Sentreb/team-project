@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import use_case.common.MealPlanStorageException;
 
 /**
  * Generates the grocery list for the weekly plan (Use Case 4).
@@ -39,7 +40,13 @@ public class GenerateGroceryListInteractor implements GenerateGroceryListInputBo
    */
   @Override
   public void execute() {
-    MealPlan plan = dataAccess.getMealPlan();
+    MealPlan plan;
+    try {
+      plan = dataAccess.getMealPlan();
+    } catch (MealPlanStorageException exception) {
+      presenter.prepareFailView("Could not read your meal plan. Please try again.");
+      return;
+    }
     List<Recipe> recipes = plan.getAllRecipes();
     if (recipes.isEmpty()) {
       presenter.prepareFailView("Add meals to your plan first.");

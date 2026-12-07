@@ -8,8 +8,8 @@ import use_case.add_meal_to_plan.AddMealToPlanDataAccessInterface;
 import use_case.view_meal_plan.ViewMealPlanDataAccessInterface;
 
 /**
- * Keeps the weekly plan in memory. Used for tests and until the SQLite version exists. Nothing is
- * kept after the app closes.
+ * Keeps the weekly plan in memory, for tests. Nothing is kept after the app closes. The app itself
+ * uses {@link SqliteMealPlanDataAccessObject}.
  */
 public class InMemoryMealPlanDataAccessObject
     implements AddMealToPlanDataAccessInterface, ViewMealPlanDataAccessInterface {

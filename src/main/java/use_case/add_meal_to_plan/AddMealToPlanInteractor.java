@@ -4,6 +4,7 @@ import entity.MealPlan;
 import entity.MealPlanEntry;
 import entity.MealType;
 import entity.Recipe;
+import use_case.common.MealPlanStorageException;
 import use_case.common.PlannedMeal;
 
 /** Puts a saved recipe in a day and meal slot of the weekly plan. */
@@ -36,25 +37,22 @@ public class AddMealToPlanInteractor implements AddMealToPlanInputBoundary {
       return;
     }
 
-    MealPlanEntry current =
-        planDataAccess
-            .getMealPlan()
-            .getEntry(inputData.getDay(), MealType.valueOf(inputData.getMealSlot()));
-    if (current != null && !inputData.isReplaceExisting()) {
-      presenter.prepareConfirmReplaceView(current.getRecipe().getName());
-      return;
-    }
-
-    MealPlanEntry entry =
-        new MealPlanEntry(inputData.getDay(), MealType.valueOf(inputData.getMealSlot()), recipe);
+    MealType mealType = MealType.valueOf(inputData.getMealSlot());
+    MealPlan updatedPlan;
     try {
-      planDataAccess.saveEntry(entry);
+      MealPlanEntry current = planDataAccess.getMealPlan().getEntry(inputData.getDay(), mealType);
+      if (current != null && !inputData.isReplaceExisting()) {
+        presenter.prepareConfirmReplaceView(current.getRecipe().getName());
+        return;
+      }
+
+      planDataAccess.saveEntry(new MealPlanEntry(inputData.getDay(), mealType, recipe));
+      updatedPlan = planDataAccess.getMealPlan();
     } catch (MealPlanStorageException exception) {
       presenter.prepareFailView("The meal was not added. Please try again.");
       return;
     }
 
-    MealPlan updatedPlan = planDataAccess.getMealPlan();
     presenter.prepareSuccessView(
         new AddMealToPlanOutputData(recipe.getName(), PlannedMeal.listFrom(updatedPlan)));
   }

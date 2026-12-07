@@ -1,4 +1,4 @@
-package use_case.add_meal_to_plan;
+package use_case.common;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
