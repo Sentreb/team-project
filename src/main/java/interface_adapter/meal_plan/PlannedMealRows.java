@@ -20,7 +20,7 @@ final class PlannedMealRows {
   static void write(MealPlanState state, List<PlannedMeal> plannedMeals) {
     state.clearPlannedMeals();
     for (PlannedMeal meal : plannedMeals) {
-      state.setRecipeName(meal.getDay().name(), meal.getMealType().name(), meal.getRecipeName());
+      state.setRecipeName(meal.getDay().name(), meal.getMealSlot(), meal.getRecipeName());
     }
   }
 }

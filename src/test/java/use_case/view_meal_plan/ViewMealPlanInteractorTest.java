@@ -34,7 +34,7 @@ class ViewMealPlanInteractorTest {
     List<PlannedMeal> meals = received.getPlannedMeals();
     assertEquals(1, meals.size());
     assertEquals(DayOfWeek.MONDAY, meals.get(0).getDay());
-    assertEquals(MealType.DINNER, meals.get(0).getMealType());
+    assertEquals("DINNER", meals.get(0).getMealSlot());
     assertEquals("Pancakes", meals.get(0).getRecipeName());
   }
 

@@ -1,6 +1,5 @@
 package interface_adapter.meal_plan;
 
-import entity.MealType;
 import java.time.DayOfWeek;
 import use_case.add_meal_to_plan.AddMealToPlanInputBoundary;
 import use_case.add_meal_to_plan.AddMealToPlanInputData;
@@ -28,7 +27,6 @@ public class AddMealToPlanController {
    */
   public void execute(String recipeApiId, String day, String mealSlot, boolean replaceExisting) {
     interactor.execute(
-        new AddMealToPlanInputData(
-            recipeApiId, DayOfWeek.valueOf(day), MealType.valueOf(mealSlot), replaceExisting));
+        new AddMealToPlanInputData(recipeApiId, DayOfWeek.valueOf(day), mealSlot, replaceExisting));
   }
 }
